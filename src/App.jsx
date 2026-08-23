@@ -1,20 +1,24 @@
 import { useState, useEffect } from "react";
-import Form from "./Form.jsx";
-import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0);
+
+  const [pokemon, setPokemon] = useState(null);
+  const [showPokemon, setShowPokemon] = useState(false);
 
   useEffect(() => {
-    console.log("Effect ran");
-  });
+
+    fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
+      .then(response => response.json())
+      .then(data => {
+        setPokemon(data);
+      });
+
+  }, []);
 
   return (
     <>
-      {/* <Form/> */}
-      <h1>{count}</h1>
-
-      <button onClick={() => setCount(count + 1)}>+</button>
+    <button onClick={() => setShowPokemon(true)} >click me </button>
+      {showPokemon && <h1>{pokemon?.name}</h1>}
     </>
   );
 }
